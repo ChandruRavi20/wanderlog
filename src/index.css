@@ -1,0 +1,42 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #1a1714;
+  --ink2: #4a4540;
+  --ink3: #8a8278;
+  --sand: #f5f0e8;
+  --sand2: #ede7d9;
+  --sand3: #ddd6c8;
+  --terra: #c4541a;
+  --terra-light: #f8ede6;
+  --sage: #3d6b4f;
+  --sage-light: #e4ede8;
+  --sky: #2a6b9e;
+  --sky-light: #e2eef7;
+  --gold: #b8862a;
+  --gold-light: #f5edda;
+  --radius: 12px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-lg: 0 4px 24px rgba(0,0,0,0.12);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--sand);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { cursor: pointer; font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--sand3); border-radius: 3px; }

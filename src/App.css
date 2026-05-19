@@ -1,0 +1,343 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.header {
+  background: var(--ink);
+  color: #fff;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 30px;
+  height: 30px;
+  background: var(--terra);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #fff;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+.logo-text span {
+  color: #e8885a;
+  font-style: italic;
+}
+
+.header-stats {
+  display: flex;
+  gap: 1.25rem;
+  margin-left: auto;
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+}
+
+/* ── Buttons ── */
+.btn {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.15s;
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+.btn-primary {
+  background: var(--terra);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.btn-primary:hover { background: #b04b15; }
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--sand3);
+}
+
+.btn-outline:hover { background: var(--sand2); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink3);
+  border: none;
+  padding: 0.35rem 0.6rem;
+}
+
+.btn-ghost:hover { color: var(--ink); background: var(--sand2); }
+
+.btn-danger {
+  background: transparent;
+  color: #c0392b;
+  border: 1px solid #f5c6c3;
+  font-size: 12px;
+  padding: 0.3rem 0.6rem;
+}
+
+.btn-danger:hover { background: #fdf0ef; }
+
+/* ── Main ── */
+.main {
+  flex: 1;
+  padding: 1.5rem 2rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ── Error banner ── */
+.error-banner {
+  background: #fef2f0;
+  border: 1px solid #f5c6c3;
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.25rem;
+  font-size: 14px;
+  color: #8b2020;
+  line-height: 1.6;
+}
+
+/* ── Modal overlay ── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,23,20,0.65);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.modal {
+  background: #fff;
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 560px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--sand3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1;
+}
+
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: var(--ink3);
+  line-height: 1;
+  padding: 0.1rem;
+}
+
+.modal-close:hover { color: var(--ink); }
+
+.modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--sand3);
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+}
+
+/* ── Form fields ── */
+.form-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-field.full { grid-column: 1 / -1; }
+
+.form-field label {
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ink2);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  font-size: 14px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--sand3);
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  color: var(--ink);
+  transition: border-color 0.15s, background 0.15s;
+  width: 100%;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--terra);
+  background: #fff;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 72px;
+  line-height: 1.6;
+}
+
+.form-hint {
+  font-size: 11px;
+  color: var(--ink3);
+  margin-top: 1px;
+}
+
+/* ── Tag input ── */
+.tag-input-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--sand3);
+  border-radius: var(--radius-sm);
+  background: var(--sand);
+  min-height: 42px;
+  cursor: text;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.tag-input-wrap:focus-within {
+  border-color: var(--terra);
+  background: #fff;
+}
+
+.tag-input-wrap input {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+  min-width: 80px;
+  flex: 1;
+  padding: 0.1rem 0.2rem;
+}
+
+/* ── Tags ── */
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.tag-good { background: var(--sage-light); color: var(--sage); }
+.tag-bad  { background: #fde8e8; color: #b02020; }
+.tag-x {
+  opacity: 0.6;
+  cursor: pointer;
+  font-size: 10px;
+  margin-left: 1px;
+  background: none;
+  border: none;
+  color: inherit;
+  padding: 0;
+  font-family: inherit;
+}
+.tag-x:hover { opacity: 1; }
+
+/* ── Season header colors ── */
+.season-spring { background: #1e3d10; }
+.season-summer { background: #3a2206; }
+.season-autumn { background: #2e1408; }
+.season-winter { background: #0e1e30; }
+.season-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-spring { background: #8fbc5a; }
+.dot-summer { background: #e8a020; }
+.dot-autumn { background: #c45a1a; }
+.dot-winter { background: #4a7fbd; }
+
+@media (max-width: 600px) {
+  .header { padding: 1rem; gap: 0.75rem; }
+  .header-stats { display: none; }
+  .main { padding: 1rem 1rem 2rem; }
+  .form-row { grid-template-columns: 1fr; }
+}
